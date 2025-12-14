@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Bento Grid - Nurul Asyiqin Ramzi</title>
+    <title>Student Bento Grid - Sage Green Theme</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
     <style>
         /* CSS Reset and Global Styles */
         :root {
-            /* Scientific/Modern Palette */
+            /* Sage Green and Pastel Pink Palette */
             --color-white: #ffffff;
-            --color-light-grey: #f0f2f5;
+            --color-light-grey: #f0f2f5; 
             --color-medium-grey: #a0a0a0;
-            --color-dark-grey: #333333;
-            /* Accent Color: Deep Ocean Blue (UMT Theme) */
-            --color-accent: #004c99; 
-            --color-accent-light: #e6f2ff;
-            --color-text: var(--color-dark-grey);
-            --color-bg: var(--color-light-grey);
+            
+            /* Theme Colors */
+            --color-accent: #9DC083; /* Sage Green */
+            --color-accent-light: #F9EAE1; /* Pastel Pink Highlight */
+            --color-text: #464E2E; /* Dark Forest Green for text contrast */
+            --color-bg: #FFFDF9; /* Very Light Background */
+
             --border-radius: 12px;
             --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             --padding-base: 20px;
@@ -43,11 +44,9 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            gap: 20px; /* Spacing between grid items */
-            
-            /* Desktop Layout: 4 columns for flexibility */
+            gap: 20px; 
             grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: minmax(150px, auto); /* Base row height */
+            grid-auto-rows: minmax(150px, auto); 
             align-items: stretch;
         }
 
@@ -60,13 +59,13 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            overflow: hidden; /* Important for clean corners */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            overflow: hidden; 
         }
 
         .bento-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px) scale(1.01); 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
         }
 
         .card-header {
@@ -86,7 +85,7 @@
             font-size: 1.25rem;
             font-weight: 600;
             margin-bottom: 5px;
-            color: var(--color-dark-grey);
+            color: var(--color-text); /* Use dark theme color */
         }
 
         .card-text {
@@ -96,29 +95,45 @@
 
         /* Card-Specific Layout and Sizing (Desktop) */
         
-        /* Card 1 (Profile): Large box (2x2) */
+        /* Card 1 (Profile): Background Image with Overlay */
         #card-profile {
             grid-column: span 2;
             grid-row: span 2;
+            
+            /* --- BACKGROUND IMAGE STYLES --- */
+            /* Using a subtle dark overlay (black) is usually best for text contrast regardless of theme color */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('bg.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-color: #000000; 
+
+            /* --- TEXT CONTRAST STYLES --- */
+            color: var(--color-white); 
         }
+        
+        #card-profile .card-header,
+        #card-profile .profile-name, 
+        #card-profile .profile-details,
+        #card-profile .profile-tagline {
+            color: var(--color-white); 
+        }
+        
         #card-profile .profile-name {
             font-size: 2.5rem;
             font-weight: 800;
             line-height: 1.1;
             margin-top: 15px;
-            color: var(--color-accent);
         }
         #card-profile .profile-details {
             font-size: 1.2rem;
             font-weight: 400;
-            color: var(--color-dark-grey);
             margin-bottom: 20px;
         }
         .profile-tagline {
             font-style: italic;
             font-size: 1.1rem;
             font-weight: 500;
-            color: var(--color-medium-grey);
             margin-top: 10px;
         }
 
@@ -128,16 +143,16 @@
             gap: 15px;
         }
         .social-links a {
-            color: var(--color-medium-grey);
+            color: var(--color-light-grey); 
             font-weight: 600;
             text-decoration: none;
             transition: color 0.2s ease;
         }
         .social-links a:hover {
-            color: var(--color-accent);
+            color: var(--color-white); 
         }
 
-        /* Card 2 (Location): Small box (1x1) */
+        /* Card 2 (Location) */
         #card-location {
             grid-column: span 1;
             grid-row: span 1;
@@ -150,10 +165,10 @@
         #card-location .location-time {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--color-dark-grey);
+            color: var(--color-text);
         }
 
-        /* Card 3 (Tech Stack/Subjects): Medium box (1x2) */
+        /* Card 3 (Tech Stack/Subjects) */
         #card-subjects {
             grid-column: span 1;
             grid-row: span 2;
@@ -173,39 +188,46 @@
         }
         .subject-list li::before {
             content: '•';
-            color: var(--color-accent);
+            color: var(--color-accent); /* Sage Green bullet point */
             display: inline-block;
             width: 1em;
             margin-left: -1em;
         }
 
-
-        /* Card 4 (Case Study/Lab): Medium box (1x1) */
+        /* Card 4 (Case Study/Lab) */
         #card-lab {
             grid-column: span 1;
             grid-row: span 1;
-            background-color: var(--color-accent-light); /* Highlight with light accent */
+            background-color: var(--color-accent-light); /* Pastel Pink Highlight */
         }
         #card-lab .card-title {
-            color: var(--color-accent);
+            color: var(--color-accent); /* Sage Green Title */
         }
 
-        /* Card 5 (Hobby/Activity): Small box (1x1) */
+        /* Card 5 (Hobby/Activity) & Card 7 (Reflection) Layout */
         #card-hobby {
-            grid-column: span 1;
+            grid-column: span 2; 
             grid-row: span 1;
         }
-        #card-hobby .card-title {
-            color: var(--color-accent);
+        #card-reflection {
+            grid-column: span 2; 
+            grid-row: span 1;
+        }
+        #card-hobby .card-title, #card-reflection .card-title {
+            color: var(--color-accent); /* Sage Green Title */
         }
 
-        /* Card 6 (Playlist): Wide box (4x1) */
+        /* Card 6 (Playlist) */
         #card-playlist {
             grid-column: span 4;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 80px; /* Ensure it's not too thin */
+            min-height: 80px;
+            background-color: var(--color-accent-light); /* Pastel Pink Highlight */
+        }
+        #card-playlist .card-header {
+            color: var(--color-text); /* Dark text on light background */
         }
         #card-playlist .card-content {
             width: 100%;
@@ -215,20 +237,19 @@
             font-style: italic;
         }
 
+
         /* Responsive Design: Mobile Layout (Stacked Vertically) */
         @media (max-width: 768px) {
             .bento-grid-container {
-                /* Mobile: Single column layout */
                 grid-template-columns: 1fr;
-                grid-auto-rows: auto; /* Let content dictate height */
+                grid-auto-rows: auto; 
                 gap: 15px;
             }
 
-            /* Reset all grid spans to full width on mobile */
             .bento-card {
                 grid-column: span 1 !important;
                 grid-row: span 1 !important;
-                min-height: 120px; /* Minimum height for better tap target/look */
+                min-height: 120px;
             }
 
             body {
@@ -240,6 +261,10 @@
             }
             #card-profile .profile-details {
                 font-size: 1rem;
+            }
+
+            .bento-card:hover {
+                transform: none; 
             }
         }
     </style>
@@ -258,9 +283,9 @@
                 <p class="profile-tagline">'Innovating food safety.'</p>
             </div>
             <div class="social-links">
-                <a href="#">LinkedIn</a>
-                <a href="#">GitHub</a>
-                <a href="#">UMT Portal</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">UMT Portal</a>
             </div>
         </div>
 
@@ -268,7 +293,7 @@
             <div class="card-header">Location</div>
             <div class="card-content">
                 <p class="card-title">UMT - Kuala Nerus</p>
-                <p class="location-time">2:32 PM MYT</p>
+                <p class="location-time">4:11 PM MYT</p>
             </div>
         </div>
 
@@ -300,11 +325,19 @@
             </div>
         </div>
 
+        <div id="card-reflection" class="bento-card">
+            <div class="card-header">Reflection</div>
+            <div class="card-content">
+                <p class="card-title">Why Food Tech Matters in Malaysia</p>
+                <p class="card-text">Sustainable food security is crucial for our future. By optimizing local processing methods, we can reduce waste and improve nutrition.</p>
+            </div>
+        </div>
+
         <div id="card-playlist" class="bento-card">
             <div class="card-header">Study Vibe</div>
             <div class="card-content">
                 <p class="card-title">Lofi & Focus Mixes</p>
-                <p class="card-text">Placeholder for an embedded music player.</p>
+                <p class="card-text"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2OzhQlSqBEmt7hmkYxfT6m?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>.</p>
             </div>
         </div>
 
